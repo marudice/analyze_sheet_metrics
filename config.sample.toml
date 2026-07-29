@@ -1,0 +1,19 @@
+[sheet]
+# スプレッドシートの URL または キー（/d/ と /edit の間の文字列）
+spreadsheet = "https://docs.google.com/spreadsheets/d/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/edit"
+worksheet = "シート1"        # 対象ワークシート名
+credentials = "service_account.json"  # サービスアカウントの鍵ファイル
+header_row = 1               # 見出し行
+code_column = "A"            # 証券コードが入っている列
+output_start_column = "H"    # ここから右に指標を書き込む（既存データを上書きしない列を指定）
+include_diagnostics = true   # EPS基準 / R2 / 備考 列も出力する
+
+[cache]
+dir = "data"                 # 取得結果の保存先（このスクリプトが読み書きする）
+seed_dir = "D:/home/Development/ivs/nca/nca/data"  # 読み取り専用の既存キャッシュ（不要なら ""）
+info_max_age_hours = 24      # 株価・予想は日次で更新
+financials_max_age_days = 30 # 財務諸表は月次で十分
+sleep_sec = 0.6              # yfinance のレート制限対策
+
+[calc]
+min_points = 3               # 成長率の回帰に必要な最低期数
